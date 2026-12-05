@@ -1,0 +1,13 @@
+services:
+  worker-smol135:
+    deploy:
+      resources: !reset {}
+  worker-smol360:
+    deploy:
+      resources: !reset {}
+  worker-qwen05:
+    deploy:
+      resources: !reset {}
+  noisy:
+    deploy:
+      resources: !reset {}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>infergate — Multi-Model AI Inference Gateway</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section id="auth-view" class="auth-view" hidden>
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="brand-mark">◆</span>
+        <h1>infergate</h1>
+        <p id="auth-subtitle" class="muted">Sign in to your isolated inference workspace</p>
+      </div>
+      <form id="auth-form" class="auth-form">
+        <label class="field">
+          <span>Username</span>
+          <input id="auth-username" type="text" autocomplete="username" placeholder="alice" required minlength="3" maxlength="32" pattern="[a-z0-9_]{3,32}">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="auth-password" type="password" autocomplete="current-password" placeholder="••••••" required minlength="6" maxlength="128">
+        </label>
+        <p id="auth-error" class="form-error" hidden></p>
+        <button id="auth-submit" type="submit" class="btn btn-primary">Sign in</button>
+      </form>
+      <div class="auth-footer">
+        <span id="auth-switch-text" class="muted">No account yet?</span>
+        <button id="auth-switch-btn" type="button" class="btn-link">Create account</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="app-view" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-row">
+          <span class="brand-mark">◆</span>
+          <span class="brand-name">infergate</span>
+        </div>
+        <button id="new-chat-btn" type="button" class="btn btn-primary btn-full">+ New chat</button>
+      </div>
+
+      <div id="session-list" class="session-list" aria-label="Chat sessions"></div>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <span class="user-dot">●</span>
+          <span id="current-username" class="username-label"></span>
+        </div>
+        <div class="foot-actions">
+          <button id="theme-toggle" type="button" class="btn btn-icon" title="Toggle theme">☾</button>
+          <button id="logout-btn" type="button" class="btn btn-ghost btn-sm">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="chat-pane">
+      <header class="chat-header">
+        <div class="chat-title-wrap">
+          <h2 id="chat-title" class="chat-title" title="Double-click to rename">Select or start a chat</h2>
+          <button id="rename-chat-btn" type="button" class="btn btn-icon rename-btn" title="Rename chat" hidden>✎</button>
+        </div>
+        <div class="chat-controls">
+          <label class="sr-only" for="model-select">Model</label>
+          <select id="model-select" class="select"></select>
+          <button id="telemetry-toggle" type="button" class="btn btn-ghost btn-sm">Telemetry</button>
+        </div>
+      </header>
+
+      <div id="messages-list" class="messages-list">
+        <div id="empty-state" class="empty-state">
+          <p class="empty-title">Isolated Multi-Model CPU Inference</p>
+          <p class="muted">Pick a model above and send a message to start a tenant-isolated session.</p>
+        </div>
+      </div>
+
+      <form id="composer-form" class="composer">
+        <div class="composer-box">
+          <textarea id="message-input" rows="2" placeholder="Message selected model… (Enter to send, Shift+Enter for newline)" maxlength="4000"></textarea>
+          <button id="send-btn" type="submit" class="btn btn-primary btn-send">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <aside id="telemetry-panel" class="telemetry-panel">
+      <div class="telemetry-head">
+        <h3>Telemetry</h3>
+        <button id="telemetry-close" type="button" class="btn btn-icon" title="Close telemetry">✕</button>
+      </div>
+
+      <div class="telemetry-section">
+        <h4>Last request</h4>
+        <dl id="last-telemetry" class="kv-grid">
+          <dt>Model</dt><dd id="t-model">—</dd>
+          <dt>Worker</dt><dd id="t-worker">—</dd>
+          <dt>Gateway</dt><dd id="t-gw">—</dd>
+          <dt>Inference</dt><dd id="t-inf">—</dd>
+          <dt>Tokens</dt><dd id="t-tok">—</dd>
+          <dt>Speed</dt><dd id="t-tps">—</dd>
+        </dl>
+      </div>
+
+      <div class="telemetry-section">
+        <h4>Models</h4>
+        <ul id="models-health-list" class="health-list"></ul>
+      </div>
+
+      <div class="telemetry-section">
+        <h4>5-min summary</h4>
+        <div class="table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Req</th>
+                <th>Err</th>
+                <th>p95</th>
+                <th>tok/s</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody">
+              <tr><td colspan="5" class="muted">No requests yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
